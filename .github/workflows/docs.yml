@@ -1,6 +1,9 @@
 # Reusable: check the caller repo's Markdown against the docs standard (scripts/docs-check.py).
 # Errors fail the job (missing docs map, missing front matter, runaway Markdown, unlisted docs, CLAUDE.md with
 # content); warnings don't (expired Work docs, AGENTS.md over ~60 lines). Checks tracked files only.
+# Also checks the licence (scripts/licence-check.py): licence text, package metadata, vendored files and dependency
+# licences against the type in .github/repo-profile.json. A private repo without that file only gets warnings; a
+# public one needs it, and a LICENSE.
 name: docs
 
 on:
@@ -17,7 +20,7 @@ on:
       timeout-minutes:
         description: "Job timeout."
         type: number
-        default: 5
+        default: 10
 
 permissions:
   contents: read
@@ -44,3 +47,20 @@ jobs:
 
       - name: Check docs
         run: python3 -I .ci-templates/scripts/docs-check.py --github .
+
+      # A step of its own, so the token is not in the environment while dependencies are installed.
+      - name: Look up visibility
+        id: repo
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          visibility=$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)
+          echo "visibility=$visibility" >> "$GITHUB_OUTPUT"
+
+      - name: Check licence
+        if: ${{ !cancelled() }}
+        env:
+          VISIBILITY: ${{ steps.repo.outputs.visibility }}
+        run: python3 -I .ci-templates/scripts/licence-check.py --visibility "$VISIBILITY" --github .

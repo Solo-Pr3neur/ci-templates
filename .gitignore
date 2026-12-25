@@ -1,2 +1,3 @@
 actionlint
 *.tar.gz
+__pycache__/

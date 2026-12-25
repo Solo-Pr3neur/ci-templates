@@ -1,7 +1,7 @@
 ---
 type: reference
 title: Architecture (draft)
-updated: 2026-12-09
+updated: 2026-12-25
 ---
 
 # Architecture (draft)
@@ -14,6 +14,8 @@ reusable workflow pinned to a commit SHA.
 | Reusable workflows | `.github/workflows/*.yml` (`node-ts`, `python`, `go`, `docker-build`, `static-pages`, `promote`, `docs`) | `on: workflow_call` jobs with inputs (`working-directory`, versions, timeouts). Read-only `GITHUB_TOKEN` unless a job needs more. |
 | Starters | `starters/<type>/ci.yml`, `starters/docs/docs.yml` | Caller files a repo copies to `.github/workflows/`. Each `uses:` a reusable workflow at `@<full-sha> # v1`. |
 | Docs checker | `scripts/docs-check.py`, self-test `scripts/test_docs_check.py` | Enforces the docs standard (map, front matter, runaway Markdown, `CLAUDE.md` = `@AGENTS.md`). Called by `docs.yml`; runs locally with `python3 -I scripts/docs-check.py <repo>`. |
+| Licence checker | `scripts/licence-check.py`, official texts in `scripts/licences/`, self-test `scripts/test_licence_check.py` | Checks a repo against its `.github/repo-profile.json` (README "Licence check"). Called by `docs.yml`. |
+| Licence sweep | `scripts/licence-sweep.py`, run weekly by `licence-sweep.yml` | Public repos without a `LICENSE` or a profile, per owner. |
 
 ## Rules every workflow keeps
 - `permissions: contents: read` at the top; raised per job only where needed.

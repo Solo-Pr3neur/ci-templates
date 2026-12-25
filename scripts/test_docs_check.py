@@ -18,7 +18,7 @@ MAP = """# docs
 """
 FM = "---\ntype: {t}\ntitle: T\nupdated: 2026-12-01\n{extra}---\n\n# T\n"
 GOOD = {
-    "README.md": "# r\n", "AGENTS.md": "# r\n", "CLAUDE.md": "@AGENTS.md\n", "LICENSE.md": "MIT\n",
+    "README.md": "# r\n", "AGENTS.md": "# r\n", "CLAUDE.md": "@AGENTS.md\n", "LICENSE.md": "MIT\n", "NOTICE.md": "x\n",
     "docs/README.md": MAP,
     "docs/reference/domain.md": FM.format(t="reference", extra=""),
     "docs/decisions/0001-use-postgres.md": FM.format(t="decision", extra=""),

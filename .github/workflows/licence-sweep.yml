@@ -1,0 +1,28 @@
+# Weekly: public repos without a LICENSE or a repo profile, including repos that run no CI (README "Licence check").
+# GitHub pauses scheduled workflows in a public repo after 60 days without activity.
+name: licence-sweep
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Sweep public repos
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LICENCE_SWEEP_OWNERS: ${{ vars.LICENCE_SWEEP_OWNERS || github.repository_owner }}
+          LICENCE_SWEEP_EXEMPT: ${{ vars.LICENCE_SWEEP_EXEMPT }}
+        run: python3 -I scripts/licence-sweep.py

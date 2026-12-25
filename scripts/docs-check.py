@@ -28,7 +28,7 @@ import sys
 from pathlib import Path, PurePosixPath
 
 TYPES = {"reference", "decision", "runbook", "work"}
-ROOT_FILES = {"readme", "changelog", "contributing", "security", "license", "code_of_conduct"}
+ROOT_FILES = {"readme", "changelog", "contributing", "security", "license", "notice", "code_of_conduct"}
 SKIP_DIRS = {"node_modules", "vendor", "dist", "build", "docker", ".git", ".venv", "venv", "__pycache__",
              ".next", "coverage", "target", ".playwright-mcp"}
 INBOX = "INBOX.md"   # the routing inbox: root or a top-level module folder

@@ -49,6 +49,37 @@ The reusable workflows live in [`.github/workflows/`](.github/workflows/)
 and take `working-directory` / version / timeout inputs — see the `inputs:`
 block at the top of each file.
 
+## Licence check
+
+The docs workflow also runs [`scripts/licence-check.py`](scripts/licence-check.py). Each repo declares its type in
+`.github/repo-profile.json`:
+
+```json
+{ "type": "tool", "holder": "Full Name", "public_reason": "", "vendored": [], "dependency_exceptions": [] }
+```
+
+| Type | May be public | Root `LICENSE` | Package `license` | Extra |
+| --- | --- | --- | --- | --- |
+| `tool` | yes | MIT, with `holder` | `MIT` | |
+| `product` | yes | AGPL-3.0; `holder` there or in `NOTICE` | `AGPL-3.0-only` | while private it may have none |
+| `site` | yes | MIT, with `holder` | `MIT` | `NOTICE` reserving content and brand |
+| `client` | only with `public_reason` | [`PROPRIETARY.txt`](scripts/licences/PROPRIETARY.txt) | `UNLICENSED` | `"private": true` |
+| `private` | no | none | `UNLICENSED` or absent | |
+
+It also fails on:
+- third-party files (`vendor/`, `vendored/`, `third_party/`, fonts, `*.min.js`, folders listed in `vendored`) with no
+  licence text beside or above them;
+- a production dependency (npm, pnpm, Python, Go) whose licence is not permissive, or unknown. `product` also allows
+  GPL-3.0, LGPL and AGPL-3.0. `dependency_exceptions` takes `{"name": "package or pattern*", "reason": "..."}`.
+  Private repos skip this, and other lockfile formats only warn.
+
+A private repo without a profile only gets warnings. A public one fails without a profile and a `LICENSE`, so add
+both in the same PR that moves a public repo to this release.
+
+[`licence-sweep.yml`](.github/workflows/licence-sweep.yml) lists public repos every week, so a repo with no CI is
+seen too. Set the repo variables `LICENCE_SWEEP_OWNERS` (default: this repo's owner) and `LICENCE_SWEEP_EXEMPT`.
+Before making a repo public, follow [docs/runbooks/make-a-repo-public.md](docs/runbooks/make-a-repo-public.md).
+
 ## Adopting a starter
 
 1. Copy the matching `starters/<type>/ci.yml` to `.github/workflows/ci.yml` in your repo.

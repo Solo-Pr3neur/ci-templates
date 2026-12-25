@@ -17,6 +17,7 @@ None recorded yet.
 ## Runbooks
 - [Adopt a starter (draft)](runbooks/adopt-a-starter.md): add CI to a repo from a starter
 - [Release and bump pins (draft)](runbooks/release.md): version tags and moving callers to newer templates
+- [Make a repo public](runbooks/make-a-repo-public.md): the checks a person does before changing visibility
 
 ## Work
 Plans, handoffs, reviews and one-off checklists: [work/](work/), newest first. Each expires (see its header);
