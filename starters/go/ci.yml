@@ -23,6 +23,6 @@ permissions:
 
 jobs:
   go:
-    uses: Rumi-Shamz/ci-templates/.github/workflows/go.yml@7fce04bff5ab5058e749b6fb33c3486880fd65ef # v1
+    uses: Solo-Pr3neur/ci-templates/.github/workflows/go.yml@7fce04bff5ab5058e749b6fb33c3486880fd65ef # v1
     # with:
     #   working-directory: "."

@@ -34,7 +34,7 @@ concurrency:
 
 jobs:
   checks:
-    uses: Rumi-Shamz/ci-templates/.github/workflows/node-ts.yml@7fce04bff5ab5058e749b6fb33c3486880fd65ef # v1
+    uses: Solo-Pr3neur/ci-templates/.github/workflows/node-ts.yml@7fce04bff5ab5058e749b6fb33c3486880fd65ef # v1
 
   deploy-staging:
     name: Deploy staging
@@ -77,7 +77,7 @@ jobs:
   promote:
     needs: [smoke-staging]
     if: github.ref == 'refs/heads/staging' && github.event_name == 'push' && vars.AUTO_PROMOTE == 'true'
-    uses: Rumi-Shamz/ci-templates/.github/workflows/promote.yml@ca832124473822b78768e5aefe12cf3924a212eb # v1
+    uses: Solo-Pr3neur/ci-templates/.github/workflows/promote.yml@ca832124473822b78768e5aefe12cf3924a212eb # v1
     with:
       app-id: ${{ vars.GOBLIN_APP_ID }}
       # `*` crosses folders: `*.md` matches markdown anywhere, so deny what must stay manual.

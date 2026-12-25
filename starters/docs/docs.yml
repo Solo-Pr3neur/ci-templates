@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   docs:
-    uses: Rumi-Shamz/ci-templates/.github/workflows/docs.yml@6cd1899bdc2cad2375a6cbd42508a91f0c1379b5 # v1.2.1
+    uses: Solo-Pr3neur/ci-templates/.github/workflows/docs.yml@6cd1899bdc2cad2375a6cbd42508a91f0c1379b5 # v1.2.1
     with:
-      templates-repo: Rumi-Shamz/ci-templates
+      templates-repo: Solo-Pr3neur/ci-templates
       templates-ref: 6cd1899bdc2cad2375a6cbd42508a91f0c1379b5 # same SHA as the line above

@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   python:
-    uses: Rumi-Shamz/ci-templates/.github/workflows/python.yml@7fce04bff5ab5058e749b6fb33c3486880fd65ef # v1
+    uses: Solo-Pr3neur/ci-templates/.github/workflows/python.yml@7fce04bff5ab5058e749b6fb33c3486880fd65ef # v1
     # with:
     #   python-version: "3.12"
     #   working-directory: "."
