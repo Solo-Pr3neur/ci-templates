@@ -1,7 +1,7 @@
 # Docs check for any repo: copy to .github/workflows/docs.yml next to your type's ci.yml.
 # It runs on every PR and push, docs-only ones included (the type starters skip docs-only changes), and when the
 # repo is made public, so the licence check sees the new visibility.
-# Pinned to ci-templates v1.2.1. When you bump it, change both SHAs and keep them equal.
+# Pinned to ci-templates v1.3.0. When you bump it, change both SHAs and keep them equal.
 name: Docs
 
 on:
@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   docs:
-    uses: Solo-Pr3neur/ci-templates/.github/workflows/docs.yml@6cd1899bdc2cad2375a6cbd42508a91f0c1379b5 # v1.2.1
+    uses: Solo-Pr3neur/ci-templates/.github/workflows/docs.yml@0518d3310a5b4735f15f2ecae5cb169685461e42 # v1.3.0
     with:
       templates-repo: Solo-Pr3neur/ci-templates
-      templates-ref: 6cd1899bdc2cad2375a6cbd42508a91f0c1379b5 # same SHA as the line above
+      templates-ref: 0518d3310a5b4735f15f2ecae5cb169685461e42 # same SHA as the line above
