@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   pages:
-    uses: Rumi-Shamz/ci-templates/.github/workflows/static-pages.yml@7fce04bff5ab5058e749b6fb33c3486880fd65ef # v1
+    uses: Solo-Pr3neur/ci-templates/.github/workflows/static-pages.yml@7fce04bff5ab5058e749b6fb33c3486880fd65ef # v1
     permissions:
       contents: read
       pages: write

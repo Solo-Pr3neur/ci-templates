@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   node-ts:
-    uses: Rumi-Shamz/ci-templates/.github/workflows/node-ts.yml@7fce04bff5ab5058e749b6fb33c3486880fd65ef # v1
+    uses: Solo-Pr3neur/ci-templates/.github/workflows/node-ts.yml@7fce04bff5ab5058e749b6fb33c3486880fd65ef # v1
     # with:
     #   node-version: "22"        # default: .nvmrc, else 22
     #   working-directory: "."

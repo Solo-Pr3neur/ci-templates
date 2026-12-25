@@ -62,11 +62,11 @@ block at the top of each file.
 ## Bumping the pinned SHA
 
 Starters call the reusable workflow as
-`Rumi-Shamz/ci-templates/.github/workflows/<type>.yml@<full-sha> # v1`.
+`Solo-Pr3neur/ci-templates/.github/workflows/<type>.yml@<full-sha> # v1`.
 To move a repo to newer templates:
 
 ```bash
-gh api repos/Rumi-Shamz/ci-templates/commits/v1 --jq .sha   # SHA the moving v1 tag points at
+gh api repos/Solo-Pr3neur/ci-templates/commits/v1 --jq .sha   # SHA the moving v1 tag points at
 ```
 
 Replace the SHA in the repo's `ci.yml` (keep the `# v1` comment). Dependabot's
