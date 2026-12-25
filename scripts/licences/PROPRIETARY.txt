@@ -1,0 +1,8 @@
+Copyright (c) <year> [COPYRIGHT HOLDER - TAKE FROM THE CONTRACT]
+All rights reserved.
+
+This repository and its contents are proprietary and confidential. No permission is granted to use, copy, modify,
+publish, distribute, sublicense or sell any part of it without the prior written permission of the copyright holder,
+or as set out in a written agreement with them. Access to this repository grants no licence.
+
+Third-party components keep their own licences; see the licence files beside them.

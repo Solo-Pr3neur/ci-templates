@@ -10,6 +10,10 @@ When you set up a new project, or first touch a project that has **no**
    For a deployed project, create and push `staging` from `main` right away. Setting deploy secrets
    and environments is the user's step: list it as an operator step, don't do it.
 
+0a. Write `.github/repo-profile.json` with the repo's type (`tool`, `product`, `site`, `client`, `private`) and add
+   the `LICENSE` and package `license` that type needs (global rules, "Licences"; README "Licence check"). Unsure of
+   the type: ask the user. Copy `starters/docs/docs.yml` so CI checks it.
+
 1. Detect the project type from its files:
    - `package.json` + `tsconfig.json` → `starters/node-ts/ci.yml`
    - `requirements.txt` or `pyproject.toml` → `starters/python/ci.yml`
@@ -31,4 +35,5 @@ When you set up a new project, or first touch a project that has **no**
 
 ## Verify (changes to this repo)
 - `python3 -I scripts/test_docs_check.py` (docs-check self-test)
+- `python3 -I scripts/test_licence_check.py` (licence-check and sweep self-test)
 - `actionlint .github/workflows/*.yml starters/*/*.yml` (CI runs it in `lint-workflows.yml`)

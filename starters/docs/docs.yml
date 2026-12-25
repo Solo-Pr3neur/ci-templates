@@ -1,5 +1,6 @@
 # Docs check for any repo: copy to .github/workflows/docs.yml next to your type's ci.yml.
-# It runs on every PR and push, docs-only ones included (the type starters skip docs-only changes).
+# It runs on every PR and push, docs-only ones included (the type starters skip docs-only changes), and when the
+# repo is made public, so the licence check sees the new visibility.
 # Pinned to ci-templates v1.2.1. When you bump it, change both SHAs and keep them equal.
 name: Docs
 
@@ -7,6 +8,7 @@ on:
   pull_request:
   push:
     branches: [staging, main]
+  public:
 
 permissions:
   contents: read
